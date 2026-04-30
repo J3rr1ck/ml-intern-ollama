@@ -168,6 +168,12 @@ def _resolve_llm_params(
         # the same way, so we leave it off for now.
         return {"model": model_name}
 
+    if model_name.startswith("ollama/"):
+        # Map ollama/ to ollama_chat/ so LiteLLM uses the /api/chat endpoint
+        # which correctly formats message histories and prevents raw JSON leakage.
+        mapped_name = model_name.replace("ollama/", "ollama_chat/", 1)
+        return {"model": mapped_name}
+
     if model_name.startswith("openai/"):
         params = {"model": model_name}
         if reasoning_effort:

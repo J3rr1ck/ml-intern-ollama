@@ -100,6 +100,12 @@ def _available_models() -> list[dict[str, Any]]:
             "provider": "huggingface",
             "tier": "free",
         },
+        {
+            "id": "ollama/gemma4:e4b",
+            "label": "Ollama Gemma 4:e4b",
+            "provider": "ollama",
+            "tier": "free",
+        },
     ]
     return models
 
@@ -359,7 +365,7 @@ async def create_session(
         model = body.get("model")
 
     valid_ids = {m["id"] for m in AVAILABLE_MODELS}
-    if model and model not in valid_ids:
+    if model and model not in valid_ids and not model.startswith("ollama/"):
         raise HTTPException(status_code=400, detail=f"Unknown model: {model}")
 
     # Deployed paid models are gated to HF staff; free and local-dev models pass through.
@@ -399,7 +405,7 @@ async def restore_session_summary(
 
     model = body.get("model")
     valid_ids = {m["id"] for m in AVAILABLE_MODELS}
-    if model and model not in valid_ids:
+    if model and model not in valid_ids and not model.startswith("ollama/"):
         raise HTTPException(status_code=400, detail=f"Unknown model: {model}")
 
     resolved_model = model or session_manager.config.model_name
@@ -461,7 +467,7 @@ async def set_session_model(
     if not model_id:
         raise HTTPException(status_code=400, detail="Missing 'model' field")
     valid_ids = {m["id"] for m in AVAILABLE_MODELS}
-    if model_id not in valid_ids:
+    if model_id not in valid_ids and not model_id.startswith("ollama/"):
         raise HTTPException(status_code=400, detail=f"Unknown model: {model_id}")
     await _require_hf_for_gated_model(request, model_id)
     if not agent_session:

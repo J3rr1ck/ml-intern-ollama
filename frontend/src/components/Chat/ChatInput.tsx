@@ -76,6 +76,13 @@ const DEFAULT_MODEL_OPTIONS: ModelOption[] = [
     modelPath: 'deepseek-ai/DeepSeek-V4-Pro:deepinfra',
     avatarUrl: getHfAvatarUrl('deepseek-ai/DeepSeek-V4-Pro'),
   },
+  {
+    id: 'ollama-gemma4-e4b',
+    name: 'Ollama Gemma 4:e4b',
+    description: 'Ollama',
+    modelPath: 'ollama/gemma4:e4b',
+    avatarUrl: 'https://huggingface.co/api/avatars/google',
+  },
 ];
 
 const findModelByPath = (path: string, options: ModelOption[]): ModelOption | undefined => {
